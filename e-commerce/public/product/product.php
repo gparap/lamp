@@ -8,6 +8,24 @@ Copyright © 2026 gparap
 
 <?php require_once INCLUDES_PATH . 'head.php'; ?>
 
+<?php
+require_once UTILS_PATH . 'functions.php';
+$connection = get_db_connection();
+
+//get product details
+$product_id = NULL;
+$query_prod = NULL;
+$query_prod_res = NULL;
+if (isset($_GET['pid'])) {
+    //sanitize id
+    $product_id = $_GET['pid'];
+    $product_id = filter_input(INPUT_GET, 'pid', FILTER_SANITIZE_NUMBER_INT);
+    //get product
+    $query_prod = "SELECT * FROM `products` WHERE id='$product_id'";
+    $query_prod_res = mysqli_query($connection, $query_prod);
+}
+?>
+
 <body>
 	<!-- Navigation -->
 	<?php require_once INCLUDES_PATH . 'navigation.php'; ?>	
@@ -16,43 +34,12 @@ Copyright © 2026 gparap
 	<section>
 		<div class="container py-5">
 			<article class="row align-items-start g-4">
-
-				<!-- Product image -->
-				<div class="col-md-5">
-					<img class="img-fluid rounded-4" src="" alt="Product image">
-				</div>
-
-				<!-- Product data -->
-				<div class="col-md-7">
-					<h1>Product Name</h1>
-					<div>
-						<a href="#">Product Category</a>
-					</div>
-					<div>
-						<del>$110.00</del>
-						<span>$99.99</span>
-					</div>
-					<div class="my-4">
-						<form>
-							<div>
-								<div>
-									<button type="button">−</button>
-									<input id="" type="number" name="quantity" value="1" min="1"
-										step="1" style="width: 4rem">
-									<button type="button">+</button>
-								</div>
-								<button type="submit" class="btn btn-primary shadow mt-4">Add to
-									Cart</button>
-							</div>
-						</form>
-					</div>
-					<!-- Product description -->
-					<div>
-						<p>
-							Totam quia nisi temporibus <i>sint.</i>
-						</p>
-					</div>
-				</div>
+			<?php
+			//display product details TODO: the rest of the fields
+            while ($row = mysqli_fetch_assoc($query_prod_res)) {
+                echo render_product_details_main($row);
+            }
+            ?>		
 			</article>
 		</div>
 	</section>

@@ -225,7 +225,56 @@ function render_product($row) {
 						</div>', $name, $desc_short, $price, $id, $id );
 }
 
-/* Renders a product details table row based on a database record. */
+function render_product_details_main($row) {
+    $id = $row['id'];
+    $cid = $row['category_id'];
+    $category_name = get_category_name_by_id($cid);
+    $product_name = $row['name'];
+    $desc = $row['description_short'];
+    $price = $row['item_cost'];
+    $disc = $row['item_discount'];
+    $stock = $row['items_left'];
+    $image_url = $row['image_url'];
+    $image_url = IMG_URL . "products/" . $category_name . "/" . $image_url;
+    
+    return sprintf('<!-- Product image -->
+    				<div class="col-md-5">
+    					<img class="img-fluid rounded-4" src="%s" alt="Product image">
+    				</div>
+        
+    				<!-- Product data -->
+    				<div class="col-md-7">
+    					<h1>%s</h1>
+    					<div>
+    						<a href="#">%s</a>
+    					</div>
+    					<div>
+    						<del>$0.00</del>
+    						<span>%.2f</span>
+    					</div>
+    					<div class="my-4">
+    						<form>
+    							<div>
+    								<div>
+    									<button type="button">−</button>
+    									<input id="" type="number" name="quantity" value="1" min="1"
+    										step="1" style="width: 4rem">
+    									<button type="button">+</button>
+    								</div>
+    								<button type="submit" class="btn btn-primary shadow mt-4">Add to
+    									Cart</button>
+    							</div>
+    						</form>
+    					</div>
+
+    					<!-- Product description -->
+    					<div>
+    						<p>%s</p>
+    					</div>
+    				</div>', $image_url, $product_name, $category_name, $price, $desc);
+}
+
+/* Renders a product details table row based on a database record. TODO: naming for admin*/
 function render_product_details_table_row($row) {
 	$id = $row['id'];
 	$cid = $row['category_id'];
