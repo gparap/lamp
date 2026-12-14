@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Sep 30, 2026 at 01:42 PM
+-- Generation Time: Dec 14, 2026 at 04:20 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.0.28
 
@@ -40,7 +40,11 @@ CREATE TABLE `categories` (
 --
 
 INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `posts`) VALUES
-(1, 'Dummy Category', 'Dummy-Category', 'Description for Dummy Category', 0);
+(1, 'Dummy Category', 'Dummy-Category', 'Description for Dummy Category', 0),
+(2, 'Lifestyle', 'Lorem ipsum ', 'Lorem ipsum dolor sit amet', 0),
+(3, 'Technology', 'Consectetur adipiscing elit', 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua', 0),
+(4, 'Guides', 'Sed do eiusmod tempor', 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua', 0),
+(5, 'Opinions', 'Incididunt ut labore', 'Incididunt ut labore et dolore magna aliqua', 0);
 
 --
 -- Indexes for dumped tables
@@ -60,7 +64,7 @@ ALTER TABLE `categories`
 -- AUTO_INCREMENT for table `categories`
 --
 ALTER TABLE `categories`
-  MODIFY `id` int(4) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(4) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

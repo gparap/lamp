@@ -32,7 +32,7 @@ checkUserAuthentication();
                             <th scope="col">Name</th>
                             <th scope="col">Description</th>
                             <th scope="col">Number of Posts</th>
-                            <th scope="col">&nbsp;<a href="TODO: category_add.php" class="btn btn-dark" style="margin-left: 4px;  min-width: 5.25rem;">&nbsp;ADD&nbsp;</a></th>
+                            <th scope="col">&nbsp;<a href="category_add.php" class="btn btn-dark" style="margin-left: 4px;  min-width: 5.25rem;">&nbsp;ADD&nbsp;</a></th>
                         </tr>
                     </thead>
                     <tbody>
