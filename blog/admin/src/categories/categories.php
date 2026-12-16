@@ -55,6 +55,7 @@ checkUserAuthentication();
                             echo '<td>' . $row['posts'] . '</td>';
                             echo '<td>';
                             echo '<a href="category_edit.php?id=' . $row['id'] . '"><button name="button-edit" type="button" class="btn btn-warning" style="margin: 2px 8px; min-width: 5.25rem;">EDIT</button></a>';                          
+                            echo '<a href="category_delete.php?id=' . $row['id'] . '"><button name="button-delete" type="button" class="btn btn-danger" style="margin: 2px 8px; min-width: 5.25rem;">DELETE</button></a>';
                             echo '</td>';
                             echo '</tr>';
                         }
